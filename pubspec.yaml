@@ -1,0 +1,25 @@
+# Flutter and dependencies setup
+
+name: flutter_app_starter
+description: A new Flutter project.
+
+# The following defines the version and build number for your application.
+# You can change these values as you wish.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.12.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  hive: ^2.0.0
+  hive_flutter: ^1.0.0
+  image_picker: ^0.8.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
