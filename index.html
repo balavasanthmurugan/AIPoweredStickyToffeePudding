@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sticky Toffee Pudding Rater</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <span class="logo">🍮</span>
+      <div>
+        <h1>Sticky Toffee Pudding Rater</h1>
+        <p class="tagline">Track &amp; rate every glorious pudding you've tried</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Rating Form -->
+    <section class="card form-card">
+      <h2>Rate a Pudding</h2>
+      <form id="rating-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pudding-name">Pudding Name / Location</label>
+            <input type="text" id="pudding-name" placeholder="e.g. The Ivy, London" required />
+          </div>
+          <div class="form-group">
+            <label for="pudding-date">Date Tried</label>
+            <input type="date" id="pudding-date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Overall Rating</label>
+          <div class="star-input" id="star-input" role="group" aria-label="Star rating">
+            <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+          </div>
+          <span class="rating-label" id="rating-label">Click to rate</span>
+        </div>
+
+        <div class="form-row criteria-row">
+          <div class="form-group mini">
+            <label for="stickiness">Stickiness</label>
+            <select id="stickiness">
+              <option value="">--</option>
+              <option value="1">1 - Dry</option>
+              <option value="2">2 - A bit sticky</option>
+              <option value="3">3 - Good</option>
+              <option value="4">4 - Very sticky</option>
+              <option value="5">5 - Perfect</option>
+            </select>
+          </div>
+          <div class="form-group mini">
+            <label for="sauce">Toffee Sauce</label>
+            <select id="sauce">
+              <option value="">--</option>
+              <option value="1">1 - Bland</option>
+              <option value="2">2 - OK</option>
+              <option value="3">3 - Good</option>
+              <option value="4">4 - Rich</option>
+              <option value="5">5 - Divine</option>
+            </select>
+          </div>
+          <div class="form-group mini">
+            <label for="sponge">Sponge</label>
+            <select id="sponge">
+              <option value="">--</option>
+              <option value="1">1 - Dense</option>
+              <option value="2">2 - A bit heavy</option>
+              <option value="3">3 - Fine</option>
+              <option value="4">4 - Light</option>
+              <option value="5">5 - Perfect</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Tasting Notes</label>
+          <textarea id="notes" rows="3" placeholder="Describe the experience..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Rating</button>
+      </form>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="stats-bar" hidden>
+      <div class="stat">
+        <span class="stat-value" id="stat-count">0</span>
+        <span class="stat-label">Puddings Rated</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-avg">—</span>
+        <span class="stat-label">Average Score</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-best">—</span>
+        <span class="stat-label">Best Pudding</span>
+      </div>
+    </section>
+
+    <!-- Ratings List -->
+    <section class="card ratings-card" id="ratings-section" hidden>
+      <div class="ratings-header">
+        <h2>Your Ratings</h2>
+        <div class="controls">
+          <label for="sort-select" class="sr-only">Sort by</label>
+          <select id="sort-select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest">Highest rated</option>
+            <option value="lowest">Lowest rated</option>
+          </select>
+        </div>
+      </div>
+      <ul class="ratings-list" id="ratings-list"></ul>
+    </section>
+
+    <p class="empty-state" id="empty-state">No puddings rated yet. Add your first one above!</p>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal card">
+      <h2>Edit Rating</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-name">Pudding Name / Location</label>
+            <input type="text" id="edit-name" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-date">Date Tried</label>
+            <input type="date" id="edit-date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Overall Rating</label>
+          <div class="star-input" id="edit-star-input" role="group" aria-label="Star rating">
+            <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+          </div>
+          <span class="rating-label" id="edit-rating-label">Click to rate</span>
+        </div>
+
+        <div class="form-row criteria-row">
+          <div class="form-group mini">
+            <label for="edit-stickiness">Stickiness</label>
+            <select id="edit-stickiness">
+              <option value="">--</option>
+              <option value="1">1 - Dry</option>
+              <option value="2">2 - A bit sticky</option>
+              <option value="3">3 - Good</option>
+              <option value="4">4 - Very sticky</option>
+              <option value="5">5 - Perfect</option>
+            </select>
+          </div>
+          <div class="form-group mini">
+            <label for="edit-sauce">Toffee Sauce</label>
+            <select id="edit-sauce">
+              <option value="">--</option>
+              <option value="1">1 - Bland</option>
+              <option value="2">2 - OK</option>
+              <option value="3">3 - Good</option>
+              <option value="4">4 - Rich</option>
+              <option value="5">5 - Divine</option>
+            </select>
+          </div>
+          <div class="form-group mini">
+            <label for="edit-sponge">Sponge</label>
+            <select id="edit-sponge">
+              <option value="">--</option>
+              <option value="1">1 - Dense</option>
+              <option value="2">2 - A bit heavy</option>
+              <option value="3">3 - Fine</option>
+              <option value="4">4 - Light</option>
+              <option value="5">5 - Perfect</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-notes">Tasting Notes</label>
+          <textarea id="edit-notes" rows="3"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-edit">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
